@@ -1,73 +1,55 @@
-# React + TypeScript + Vite
+#  AI-Powered Job Application Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A full-stack Kanban board application that uses OpenAI to automatically extract job details from descriptions and generate tailored resume bullet points.
 
-Currently, two official plugins are available:
+##  Features
+- **Drag-and-Drop Kanban Board:** Track applications across Applied, Phone Screen, Interview, Offer, and Rejected stages.
+- **AI Data Extraction:** Paste a job description, and the AI strictly extracts the Company, Role, Location, Seniority, and Required Skills.
+- **Smart Resume Tailoring:** Automatically generates 3-5 role-specific resume bullet points based on the parsed job description with one-click copy functionality.
+- **Secure Authentication:** JWT-based user login and registration.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+##  Tech Stack
+- **Frontend:** React, TypeScript, Tailwind CSS, Vite
+- **Backend:** Node.js, Express, TypeScript
+- **Database:** MongoDB, Mongoose
+- **AI Integration:** OpenAI API (`gpt-4o-mini`)
 
-## React Compiler
+##  Architectural Decisions
+- **Service Layer Pattern:** Extracted all OpenAI API logic into a dedicated `aiService.ts` layer rather than placing it directly in the controller. This separates concerns, keeps controllers thin, and makes swapping AI models easier in the future.
+- **Strict AI Prompting:** Utilized a heavily constrained System Prompt with `response_format: { type: "json_object" }` to prevent the AI from hallucinating skills that were not explicitly in the job description text.
+- **Strong Typing:** Eliminated `any` types by creating strict TypeScript interfaces (`ParsedAIData`, `Application`) shared across the frontend and backend.
+- **Frontend State Management:** Handled loading, error, and empty states locally within React components to ensure the UI never crashes on bad AI output or API failures.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+##  Local Setup & Running the Project
 
-## Expanding the ESLint configuration
+### 1. Environment Variables
+Create a `.env` file in the **backend** directory based on the provided `.env.example`:
+\`\`\`env
+PORT=5000
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret
+OPENAI_API_KEY=your_openai_api_key
+\`\`\`
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Create a `.env` file in the **frontend** directory:
+\`\`\`env
+VITE_API_URL=http://localhost:5000/api
+\`\`\`
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### 2. Installation & Startup
+Open two separate terminals.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+**Terminal 1: Backend**
+\`\`\`bash
+cd job-tracker-backend
+npm install
+npm run dev
+\`\`\`
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+**Terminal 2: Frontend**
+\`\`\`bash
+cd job-tracker-frontend
+npm install
+npm run dev
+\`\`\`
+The application will be running at `http://localhost:5173`.
