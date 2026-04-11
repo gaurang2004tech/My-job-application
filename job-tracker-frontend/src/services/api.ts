@@ -2,7 +2,8 @@ import axios from 'axios';
 
 // Create an Axios instance pointing to your backend
 const API = axios.create({
-  baseURL: 'http://localhost:5000/api',
+  baseURL: 'https://job-tracker-backend-your-custom-id.vercel.app' 
+
 });
 
 // Automatically attach the JWT token to every request if it exists
