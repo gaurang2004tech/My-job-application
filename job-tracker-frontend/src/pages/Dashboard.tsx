@@ -15,7 +15,7 @@ const [applications, setApplications] = useState<Application[]>([]);
 
   const fetchApplications = async () => {
     try {
-      const response = await API.get('/applications');
+     const response = await API.get('/api/applications');
       setApplications(response.data);
     } catch (error) {
       console.error("Failed to fetch applications", error);
