@@ -35,7 +35,7 @@ const KanbanBoard = ({ applications, setApplications, onRefresh }: KanbanBoardPr
 
     try {
       // Tell the backend to update the database
-      await API.put(`/applications/${draggableId}`, { status: destination.droppableId });
+    await API.put(`/api/applications/${draggableId}`, { status: destination.droppableId /* ... */ });
     } catch (error) {
       console.error("Drag update failed:", error);
       // If the server fails, roll back to the previous state and alert the user
