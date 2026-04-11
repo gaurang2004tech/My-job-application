@@ -41,7 +41,7 @@ const AddJobModal = ({ isOpen, onClose, onJobAdded }: AddJobModalProps) => {
     setLoadingAI(true);
 
     try {
-      const response = await API.post('/ai/parse-jd', { jdText });
+      const response = await API.post('/api/ai/parse-jd', { jdText });
       const parsedData = response.data;
 
       setCompany(parsedData.company || '');
