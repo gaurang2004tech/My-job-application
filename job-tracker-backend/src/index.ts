@@ -15,6 +15,11 @@ connectDB();
 
 // Middleware
 app.use(cors());
+app.use(cors({
+    origin: 'https://my-job-application-alpha.vercel.app', // The exact URL from your error message!
+    credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'DELETE']
+}));
 app.use(express.json());
 
 // Routes ( <-- FIX 2: Using the correct 'applicationRoutes' name here)

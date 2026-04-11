@@ -2,7 +2,7 @@ import axios from 'axios';
 
 // Create an Axios instance pointing to your backend
 const API = axios.create({
-  baseURL: 'https://job-tracker-backend-your-custom-id.vercel.app' 
+  baseURL: 'https://my-job-application-alpha.vercel.app'
 
 });
 
