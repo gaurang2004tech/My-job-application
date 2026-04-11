@@ -28,7 +28,8 @@ const JobDetailModal = ({ app, onClose, onUpdate }: JobDetailModalProps) => {
   const handleSave = async () => {
     setIsSaving(true);
     try {
-      const response = await API.put(`/applications/${app._id}`, editForm);
+   // Look very closely at the backticks around the URL here!
+const response = await API.put(`/api/applications/${app._id}`, editForm);
       onUpdate(response.data);
       setIsEditing(false);
     } catch (error) {
