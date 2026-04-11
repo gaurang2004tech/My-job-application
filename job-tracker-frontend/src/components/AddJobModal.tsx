@@ -85,7 +85,7 @@ const AddJobModal = ({ isOpen, onClose, onJobAdded }: AddJobModalProps) => {
         aiResumeSuggestions: aiData?.resumeSuggestions || []
       };
       
-      const response = await API.post('/applications', newApp);
+      const response = await API.post('/api/applications', newApp);
       onJobAdded(response.data);
       
       setJdText(''); setCompany(''); setRole(''); setLocation(''); setJdLink(''); setSalaryRange(''); setNotes(''); setAiData(null);
