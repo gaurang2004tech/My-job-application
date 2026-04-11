@@ -15,7 +15,7 @@ const Login = () => {
 
     try {
       // Call your backend login route
-      const response = await API.post('/auth/login', { email, password });
+     const response = await API.post('/api/auth/login', { email, password });
       
       // Save the JWT token to local storage
       localStorage.setItem('token', response.data.token);

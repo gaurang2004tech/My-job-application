@@ -15,7 +15,7 @@ const Register = () => {
 
     try {
       // Call your backend register route
-      const response = await API.post('/auth/register', { email, password });
+     const response = await API.post('/api/auth/register', { email, password });
       
       // Save the JWT token to local storage
       localStorage.setItem('token', response.data.token);
